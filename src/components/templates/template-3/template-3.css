@@ -1224,6 +1224,58 @@ body.t3-locked {
   animation: t3-swipe 2s ease-in-out infinite;
 }
 
+.t3-root .scratch__calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.t3-root .scratch__cal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1px solid rgba(212, 165, 58, 0.4);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  background: var(--gold-soft);
+  text-decoration: none;
+  transition: transform 0.25s var(--ease), background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.t3-root .scratch__cal-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(212, 165, 58, 0.2);
+  border-color: var(--gold);
+}
+
+.t3-root .scratch__cal-ics {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.t3-root .scratch__cal-ics:hover {
+  color: var(--maroon);
+}
+
 @keyframes t3-hover-heart {
   0%,
   100% {
@@ -1603,9 +1655,10 @@ body.t3-locked {
 .t3-root .postcard__sign span {
   display: block;
   font-family: var(--font-title);
-  font-size: 2rem;
+  font-size: clamp(1.45rem, 4.5vw, 1.8rem);
   font-style: normal;
-  word-spacing: 0.2em;
+  word-spacing: 0.1em;
+  line-height: 1.25;
   color: var(--maroon);
 }
 

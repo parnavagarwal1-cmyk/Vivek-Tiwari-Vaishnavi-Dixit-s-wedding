@@ -1460,6 +1460,67 @@ export function Template3GoldenJourney({
               </svg>
             </div>
           </div>
+
+          <div className="scratch__calendar">
+            <a
+              className="scratch__cal-btn"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Vaishnavi+%26+Vivek%27s+Wedding&dates=20270126T133000Z/20270126T173000Z&location=The+Venetian+Palms%2C+CC-1%2C+Sector+C%2C+near+Police+Station%2C+Sushant+Golf+City%2C+Pocket-2%2C+Lucknow&details=Wedding+ceremony+of+Vaishnavi+Dixit+and+Vivek+Tiwari.+7%3A00+PM+onwards."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              Save in Calendar
+            </a>
+            <button
+              type="button"
+              className="scratch__cal-ics"
+              onClick={() => {
+                const ics = [
+                  "BEGIN:VCALENDAR",
+                  "VERSION:2.0",
+                  "PRODID:-//Vaishnavi & Vivek Wedding//EN",
+                  "BEGIN:VEVENT",
+                  "UID:vaishnavi-vivek-wedding-20270126@wedding",
+                  "DTSTAMP:20270101T000000Z",
+                  "DTSTART:20270126T133000Z",
+                  "DTEND:20270126T173000Z",
+                  "SUMMARY:Vaishnavi & Vivek's Wedding",
+                  "LOCATION:The Venetian Palms\\, CC-1\\, Sector C\\, near Police Station\\, Sushant Golf City\\, Pocket-2\\, Lucknow",
+                  "DESCRIPTION:Wedding ceremony of Vaishnavi Dixit and Vivek Tiwari. 7:00 PM onwards.",
+                  "END:VEVENT",
+                  "END:VCALENDAR",
+                ].join("\r\n");
+                const blob = new Blob([ics], {
+                  type: "text/calendar;charset=utf-8",
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "vaishnavi-vivek-wedding.ics";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+              }}
+            >
+              Download .ics (Apple / Outlook)
+            </button>
+          </div>
         </section>
 
         {/* 6. Countdown */}
@@ -1586,9 +1647,7 @@ export function Template3GoldenJourney({
               </p>
               <p className="postcard__sign">
                 With love,
-                <span>
-                  {brideFirst} &amp; {groomFirst}
-                </span>
+                <span>Seema Dixit and Manoj Dixit</span>
               </p>
             </div>
 
