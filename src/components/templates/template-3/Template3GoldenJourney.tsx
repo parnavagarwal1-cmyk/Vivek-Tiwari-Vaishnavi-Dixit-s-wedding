@@ -1486,40 +1486,6 @@ export function Template3GoldenJourney({
               </svg>
               Save in Calendar
             </a>
-            <button
-              type="button"
-              className="scratch__cal-ics"
-              onClick={() => {
-                const ics = [
-                  "BEGIN:VCALENDAR",
-                  "VERSION:2.0",
-                  "PRODID:-//Vaishnavi & Vivek Wedding//EN",
-                  "BEGIN:VEVENT",
-                  "UID:vaishnavi-vivek-wedding-20270126@wedding",
-                  "DTSTAMP:20270101T000000Z",
-                  "DTSTART:20270126T133000Z",
-                  "DTEND:20270126T173000Z",
-                  "SUMMARY:Vaishnavi & Vivek's Wedding",
-                  "LOCATION:The Venetian Palms\\, CC-1\\, Sector C\\, near Police Station\\, Sushant Golf City\\, Pocket-2\\, Lucknow",
-                  "DESCRIPTION:Wedding ceremony of Vaishnavi Dixit and Vivek Tiwari. 7:00 PM onwards.",
-                  "END:VEVENT",
-                  "END:VCALENDAR",
-                ].join("\r\n");
-                const blob = new Blob([ics], {
-                  type: "text/calendar;charset=utf-8",
-                });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = "vaishnavi-vivek-wedding.ics";
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                URL.revokeObjectURL(url);
-              }}
-            >
-              Download .ics (Apple / Outlook)
-            </button>
           </div>
         </section>
 
